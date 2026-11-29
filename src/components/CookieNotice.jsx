@@ -1,4 +1,4 @@
-import {useState} from 'react'
+import {useEffect, useState} from 'react'
 
 const STORAGE_KEY = 'metadevhouse-cookie-notice-dismissed'
 
@@ -11,7 +11,11 @@ function wasDismissed() {
 }
 
 export default function CookieNotice() {
-    const [visible, setVisible] = useState(() => !wasDismissed())
+    const [visible, setVisible] = useState(true)
+
+    useEffect(() => {
+        if (wasDismissed()) setVisible(false)
+    }, [])
 
     if (!visible) return null
 
