@@ -9,7 +9,10 @@ export default function Footer() {
                         META-DevHouse s.r.o.
                     </p>
                     <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog/70">
-                        Jablonec nad Nisou, Česká republika
+                        Korejská 1207/31, 466 01 Jablonec nad Nisou
+                    </p>
+                    <p className="font-mono text-[10px] text-fog/70">
+                        IČO 30315387 · zapsána u Krajského soudu v Ústí nad Labem, oddíl C, vložka 56790
                     </p>
                 </div>
                 <nav className="flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-fog">
@@ -26,9 +29,12 @@ export default function Footer() {
                     >
                         E-mail
                     </a>
+                    <a href="/ochrana-osobnich-udaju.html" className="transition-colors hover:text-bone">
+                        Ochrana osobních údajů
+                    </a>
                 </nav>
                 <p className="font-mono text-[11px] text-fog/70">
-                    © 2026 META-DevHouse s.r.o.. Všechna práva vyhrazena.
+                    © 2026 META-DevHouse s.r.o. Všechna práva vyhrazena.
                 </p>
             </div>
         </footer>
