@@ -4,6 +4,7 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Nav from './components/Nav'
 import CustomCursor from './components/CustomCursor'
+import CookieNotice from './components/CookieNotice'
 
 function App() {
     return (
@@ -14,6 +15,7 @@ function App() {
             <Services/>
             <Contact/>
             <Footer/>
+            <CookieNotice/>
             
         </main>
     )
