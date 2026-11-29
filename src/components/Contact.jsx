@@ -1,34 +1,140 @@
+import {useEffect, useState} from 'react'
 import {motion} from 'framer-motion'
 import {ArrowUpRight, Mail, Phone} from 'lucide-react'
 
+const PROJECT_TYPES = ['Webová prezentace', 'Webová aplikace', 'Ještě nevím']
+const EMPTY_FORM = {name: '', email: '', projectType: PROJECT_TYPES[0], message: '', website: ''}
+
 export default function Contact() {
+    const [availability, setAvailability] = useState('checking')
+    const [form, setForm] = useState(EMPTY_FORM)
+    const [status, setStatus] = useState('idle')
+    const [error, setError] = useState('')
+
+    useEffect(() => {
+        const controller = new AbortController()
+        fetch('/api/contact', {cache: 'no-store', signal: controller.signal})
+            .then(response => response.ok ? response.json() : {available: false})
+            .then(data => setAvailability(data.available ? 'ready' : 'unavailable'))
+            .catch(() => {
+                if (!controller.signal.aborted) setAvailability('unavailable')
+            })
+        return () => controller.abort()
+    }, [])
+
+    const change = event => {
+        const {name, value} = event.target
+        setForm(current => ({...current, [name]: value}))
+    }
+
+    const submit = async event => {
+        event.preventDefault()
+        if (status === 'sending') return
+        setStatus('sending')
+        setError('')
+
+        try {
+            const response = await fetch('/api/contact', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(form),
+            })
+            const result = await response.json()
+            if (!response.ok || !result.ok) throw new Error(result.error || 'Zprávu se nepodařilo odeslat.')
+            setForm(EMPTY_FORM)
+            setStatus('success')
+        } catch (cause) {
+            setError(cause.message || 'Zprávu se nepodařilo odeslat. Zkuste prosím e-mail.')
+            setStatus('idle')
+        }
+    }
+
     return (
         <section id="poptavka" className="relative overflow-hidden bg-ink py-24 lg:py-32">
             <div className="pointer-events-none absolute inset-0 noise-overlay"/>
             <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-16 px-6 lg:grid-cols-12 lg:gap-8 lg:px-12">
                 <motion.div initial={{opacity: 0, y: 20}} whileInView={{opacity: 1, y: 0}}
-                            viewport={{once: true}} className="lg:col-span-6">
+                            viewport={{once: true}} className="lg:col-span-5">
                     <p className="font-mono text-xs uppercase tracking-[0.3em] text-acid">05 — Poptávka</p>
                     <h2 className="mt-4 font-display text-5xl leading-[0.95] text-bone sm:text-6xl">Máte projekt?</h2>
-                    <p className="mt-8 max-w-lg text-lg leading-relaxed text-fog">
+                    <p className="mt-8 max-w-sm text-lg leading-relaxed text-fog">
                         Napište nám pár vět o tom, co potřebujete. Rádi s vámi probereme další krok.
                     </p>
-                    <a href="mailto:info@metadev.cz?subject=Popt%C3%A1vka%20projektu"
-                       className="mt-10 inline-flex items-center gap-3 rounded-full border border-acid px-7 py-4 font-mono text-xs uppercase tracking-widest text-acid transition-colors hover:bg-acid hover:text-ink">
-                        Napsat poptávku <ArrowUpRight className="h-4 w-4"/>
-                    </a>
-                    <p className="mt-5 max-w-lg text-sm leading-relaxed text-fog">
-                        Informace o zpracování údajů při e-mailové komunikaci najdete v{' '}
-                        <a className="underline hover:text-bone" href="/ochrana-osobnich-udaju.html">zásadách ochrany osobních údajů</a>.
-                    </p>
+                    <div className="mt-10 flex flex-col gap-4 border-t border-bone/10 pt-8">
+                        <a href="mailto:info@metadev.cz" className="flex items-center gap-3 text-bone hover:text-acid">
+                            <Mail className="h-4 w-4 text-fog"/>info@metadev.cz
+                        </a>
+                        <a href="tel:+420608716133" className="flex items-center gap-3 text-bone hover:text-acid">
+                            <Phone className="h-4 w-4 text-fog"/>+420 608 716 133
+                        </a>
+                    </div>
                 </motion.div>
-                <div className="flex flex-col justify-center gap-5 border-t border-bone/10 pt-8 lg:col-span-6 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-                    <a href="mailto:info@metadev.cz" className="flex items-center gap-3 text-bone hover:text-acid">
-                        <Mail className="h-4 w-4 text-fog"/>info@metadev.cz
-                    </a>
-                    <a href="tel:+420608716133" className="flex items-center gap-3 text-bone hover:text-acid">
-                        <Phone className="h-4 w-4 text-fog"/>+420 608 716 133
-                    </a>
+
+                <div className="lg:col-span-7">
+                    {availability === 'checking' && <p className="text-fog" role="status">Načítám formulář…</p>}
+                    {availability === 'unavailable' && (
+                        <div className="rounded-2xl border border-bone/20 p-8 text-fog" role="status">
+                            <p>Formulář je teď nedostupný. Poptávku nám prosím pošlete e-mailem.</p>
+                            <a href="mailto:info@metadev.cz?subject=Popt%C3%A1vka%20projektu"
+                               className="mt-5 inline-flex items-center gap-2 text-acid underline underline-offset-4">
+                                Napsat poptávku <ArrowUpRight className="h-4 w-4"/>
+                            </a>
+                        </div>
+                    )}
+                    {availability === 'ready' && status === 'success' && (
+                        <div className="rounded-2xl border border-acid/30 p-8 text-bone" role="status">
+                            <h3 className="font-display text-2xl">Poptávka byla odeslána.</h3>
+                            <p className="mt-3 text-fog">Děkujeme, ozveme se vám e-mailem.</p>
+                            <button type="button" onClick={() => setStatus('idle')}
+                                    className="mt-6 text-sm text-acid underline underline-offset-4">Napsat další zprávu</button>
+                        </div>
+                    )}
+                    {availability === 'ready' && status !== 'success' && (
+                        <form onSubmit={submit} className="flex flex-col gap-7">
+                            <div className="grid gap-7 sm:grid-cols-2">
+                                <label className="text-xs uppercase tracking-widest text-fog">
+                                    Jméno a příjmení
+                                    <input name="name" value={form.name} onChange={change} required maxLength={100} autoComplete="name"
+                                           className="mt-3 w-full border-b border-bone/20 bg-transparent pb-3 text-lg normal-case tracking-normal text-bone outline-none focus:border-acid"/>
+                                </label>
+                                <label className="text-xs uppercase tracking-widest text-fog">
+                                    E-mail
+                                    <input name="email" type="email" value={form.email} onChange={change} required maxLength={254} autoComplete="email"
+                                           className="mt-3 w-full border-b border-bone/20 bg-transparent pb-3 text-lg normal-case tracking-normal text-bone outline-none focus:border-acid"/>
+                                </label>
+                            </div>
+                            <fieldset>
+                                <legend className="text-xs uppercase tracking-widest text-fog">Typ projektu</legend>
+                                <div className="mt-3 flex flex-wrap gap-3">
+                                    {PROJECT_TYPES.map(type => (
+                                        <button key={type} type="button" onClick={() => setForm(current => ({...current, projectType: type}))}
+                                                aria-pressed={form.projectType === type}
+                                                className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest ${form.projectType === type ? 'border-acid bg-acid text-ink' : 'border-bone/20 text-fog hover:border-bone/40'}`}>
+                                            {type}
+                                        </button>
+                                    ))}
+                                </div>
+                            </fieldset>
+                            <label className="text-xs uppercase tracking-widest text-fog">
+                                O co jde?
+                                <textarea name="message" value={form.message} onChange={change} required maxLength={4000} rows={4}
+                                          className="mt-3 w-full resize-y border-b border-bone/20 bg-transparent pb-3 text-lg normal-case tracking-normal text-bone outline-none focus:border-acid"/>
+                            </label>
+                            <label className="absolute -left-[10000px]" aria-hidden="true">
+                                Webová stránka
+                                <input name="website" value={form.website} onChange={change} tabIndex={-1} autoComplete="off"/>
+                            </label>
+                            <p className="text-sm leading-relaxed text-fog">
+                                Odesláním poptávky nám předáte uvedené údaje. Jak s nimi nakládáme, popisují{' '}
+                                <a href="/ochrana-osobnich-udaju.html" className="text-acid underline underline-offset-4">zásady ochrany osobních údajů</a>.
+                            </p>
+                            {error && <p role="alert" className="text-sm text-rust">{error}</p>}
+                            <button type="submit" disabled={status === 'sending'}
+                                    className="inline-flex w-fit items-center gap-3 rounded-full border border-acid px-7 py-4 text-xs uppercase tracking-widest text-acid hover:bg-acid hover:text-ink disabled:cursor-wait disabled:opacity-60">
+                                {status === 'sending' ? 'Odesílám…' : 'Odeslat poptávku'} <ArrowUpRight className="h-4 w-4"/>
+                            </button>
+                        </form>
+                    )}
                 </div>
             </div>
         </section>
