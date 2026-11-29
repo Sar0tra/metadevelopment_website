@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Nav from './components/Nav'
 import CustomCursor from './components/CustomCursor'
 import CookieNotice from './components/CookieNotice'
+import {Analytics} from '@vercel/analytics/react'
 
 function App() {
     return (
@@ -16,6 +17,7 @@ function App() {
             <Contact/>
             <Footer/>
             <CookieNotice/>
+            <Analytics/>
             
         </main>
     )

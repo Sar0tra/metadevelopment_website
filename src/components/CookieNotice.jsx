@@ -37,7 +37,7 @@ export default function CookieNotice() {
                 <div className="flex-1">
                     <h2 className="font-display text-xl">Cookies a soukromí</h2>
                     <p className="mt-2 text-sm leading-relaxed text-fog">
-                        Web nepoužívá analytické ani reklamní cookies. Pro zapamatování zavření tohoto upozornění používáme jen technické úložiště po dobu otevřené relace prohlížeče.
+                        Návštěvnost měříme pomocí Vercel Web Analytics bez analytických cookies. Pro zapamatování zavření tohoto upozornění používáme jen technické úložiště po dobu otevřené relace prohlížeče.
                     </p>
                     <a href="/ochrana-osobnich-udaju.html" className="mt-3 inline-block text-sm text-acid underline underline-offset-4 hover:text-bone">
                         Více o ochraně osobních údajů

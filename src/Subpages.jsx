@@ -1,4 +1,5 @@
 import {ArrowDownRight, ArrowUpRight} from 'lucide-react'
+import {Analytics} from '@vercel/analytics/react'
 import Nav from './components/Nav'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
@@ -13,6 +14,7 @@ function Frame({children}) {
     {children}
     <Footer/>
     <CookieNotice/>
+    <Analytics/>
   </main>
 }
 
