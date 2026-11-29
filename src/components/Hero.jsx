@@ -30,6 +30,7 @@ function OrbitButton() {
     return (
         <a
             href="#poptavka"
+            aria-label="Přejít na poptávkový formulář"
             data-cursor="link"
             data-cursor-text="Poptávka"
             className="group relative flex h-32 w-32 shrink-0 items-center justify-center"
@@ -195,18 +196,12 @@ export default function Hero() {
                   </span>
                         ))}
                     </h1>
-                    <motion.p
-                        initial="hidden"
-                        animate="visible"
-                        custom={0.5}
-                        variants={fade}
-                        className="mt-10 max-w-md text-lg leading-relaxed text-fog"
-                    >
+                    <p className="mt-10 max-w-md text-lg leading-relaxed text-fog">
                         META-DevHouse staví webové prezentace, webové i mobilní
                         aplikace pro týmy, které nechtějí vypadat jako další AI generovaný
                         web. Strategie, design i vývoj pod jednou střechou — bez šablon,
                         bez kompromisů.
-                    </motion.p>
+                    </p>
 
                     <motion.div
                         initial="hidden"

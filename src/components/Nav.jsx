@@ -18,8 +18,12 @@ function LogoMark() {
   )
 }
 
-export default function Nav() {
+export default function Nav({subpage = false}) {
   const [scrolled, setScrolled] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const links = subpage
+    ? [{href: '/sluzby/', label: 'Služby'}, {href: '/o-nas/', label: 'O nás'}, {href: '/kontakt/', label: 'Kontakt'}]
+    : [{href: '#services', label: 'Služby'}, {href: '/o-nas/', label: 'O nás'}, {href: '#poptavka', label: 'Poptávka'}]
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -39,34 +43,33 @@ export default function Nav() {
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-12">
         <a
-          href="#hero"
+          href={subpage ? '/' : '#hero'}
           data-cursor="link"
           data-cursor-text="Domů"
-          className="flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.3em] text-bone"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-mono text-[11px] uppercase tracking-[0.2em] text-bone sm:text-xs sm:tracking-[0.3em]"
         >
           <LogoMark />
           META-DevHouse
         </a>
 
-        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-[0.25em] text-fog sm:flex">
-          <a href="#services" data-cursor="link" className="transition-colors hover:text-bone">
-            Služby
-          </a>
-          <a href="#poptavka" data-cursor="link" className="transition-colors hover:text-bone">
-            Poptávka
-          </a>
+        <nav className="hidden items-center gap-8 font-mono text-xs uppercase tracking-[0.25em] text-fog md:flex" aria-label="Hlavní navigace">
+          {links.map(link => <a key={link.href} href={link.href} data-cursor="link" className="transition-colors hover:text-bone">{link.label}</a>)}
         </nav>
 
+        <div className="flex items-center gap-3">
+        <button type="button" className="flex h-10 w-10 items-center justify-center rounded-full border border-bone/20 font-mono text-lg text-bone md:hidden" aria-label={menuOpen ? 'Zavřít nabídku' : 'Otevřít nabídku'} aria-controls="mobile-navigation" aria-expanded={menuOpen} onClick={() => setMenuOpen(value => !value)}>{menuOpen ? '×' : '☰'}</button>
         <a
-          href="#poptavka"
+          href={subpage ? '/kontakt/' : '#poptavka'}
           data-cursor="link"
           data-cursor-text="Napsat"
-          className="group inline-flex items-center gap-2 rounded-full border border-acid/40 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-acid transition-colors duration-300 hover:bg-acid hover:text-ink"
+          className="group hidden items-center gap-2 rounded-full border border-acid/40 px-4 py-2 font-mono text-[11px] uppercase tracking-widest text-acid transition-colors duration-300 hover:bg-acid hover:text-ink sm:inline-flex"
         >
           Poptávka
           <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </a>
+        </div>
       </div>
+      {menuOpen && <nav id="mobile-navigation" aria-label="Mobilní navigace" className="border-t border-bone/10 bg-ink px-6 py-5 font-mono text-sm uppercase tracking-widest text-bone md:hidden"><div className="mx-auto flex max-w-7xl flex-col gap-5"><a href="/">Úvod</a>{links.map(link => <a key={link.href} href={link.href} onClick={() => setMenuOpen(false)}>{link.label}</a>)}</div></nav>}
     </motion.header>
   )
 }

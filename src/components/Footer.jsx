@@ -8,19 +8,22 @@ export default function Footer() {
                     <p className="font-mono text-xs uppercase tracking-[0.3em] text-fog">
                         META-DevHouse s.r.o.
                     </p>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-fog/70">
+                    <p className="font-mono text-xs uppercase tracking-[0.1em] text-fog">
                         Korejská 1207/31, 466 01 Jablonec nad Nisou
                     </p>
-                    <p className="font-mono text-[10px] text-fog/70">
+                    <p className="font-mono text-xs text-fog">
                         IČO 30315387 · zapsána u Krajského soudu v Ústí nad Labem, oddíl C, vložka 56790
                     </p>
                 </div>
-                <nav className="flex items-center gap-6 font-mono text-xs uppercase tracking-widest text-fog">
-                    <a href="#services" data-cursor="link" className="transition-colors hover:text-bone">
+                <nav aria-label="Patička" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 font-mono text-xs uppercase tracking-widest text-fog">
+                    <a href="/sluzby/" data-cursor="link" className="transition-colors hover:text-bone">
                         Služby
                     </a>
-                    <a href="#poptavka" data-cursor="link" className="transition-colors hover:text-bone">
-                        Poptávka
+                    <a href="/o-nas/" data-cursor="link" className="transition-colors hover:text-bone">
+                        O nás
+                    </a>
+                    <a href="/kontakt/" data-cursor="link" className="transition-colors hover:text-bone">
+                        Kontakt
                     </a>
                     <a
                         href="mailto:info@metadev.cz"
@@ -33,7 +36,7 @@ export default function Footer() {
                         Ochrana osobních údajů
                     </a>
                 </nav>
-                <p className="font-mono text-[11px] text-fog/70">
+                <p className="font-mono text-xs text-fog">
                     © 2026 META-DevHouse s.r.o. Všechna práva vyhrazena.
                 </p>
             </div>
