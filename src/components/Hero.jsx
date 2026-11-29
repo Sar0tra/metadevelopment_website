@@ -112,7 +112,7 @@ function AbstractVisual() {
                 variants={fade}
                 className="absolute -left-4 top-6 rounded-full border border-bone/15 bg-ink/60 px-4 py-1.5 font-mono text-[10px] uppercase tracking-widest text-fog backdrop-blur"
             >
-                40+ dokončených projektů
+                Weby a aplikace na míru
             </motion.div>
             <motion.div
                 initial="hidden"
