@@ -1,0 +1,130 @@
+.portfolio-container {
+  @apply mx-auto max-w-7xl px-6 lg:px-12;
+}
+
+.portfolio-label {
+  @apply font-mono text-xs uppercase tracking-widest text-acid;
+}
+
+.portfolio-text-link {
+  @apply inline-flex min-h-11 items-center gap-2 border-b border-acid/40 font-mono text-xs uppercase tracking-widest text-acid transition-colors hover:border-acid;
+}
+
+.portfolio-surface a:focus-visible {
+  outline: 2px solid theme('colors.acid.DEFAULT');
+  outline-offset: 4px;
+}
+
+.portfolio-card-link::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  content: '';
+}
+
+.portfolio-surface .portfolio-card-link:focus-visible {
+  outline: none;
+}
+
+.portfolio-card-link:focus-visible::after {
+  outline: 2px solid theme('colors.acid.DEFAULT');
+  outline-offset: -2px;
+}
+
+.portfolio-stage {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 1.81;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 40%, theme('colors.bone'), transparent 74%),
+    radial-gradient(circle, rgb(20 18 16 / 14%) 1px, transparent 1px) 0 0 / 19px 19px,
+    #e6decb;
+}
+
+.portfolio-device {
+  position: absolute;
+  padding: max(2px, 0.62cqw);
+  border: 1px solid #443e34;
+  background: theme('colors.panel');
+  box-shadow: 0 1.15cqw 2.4cqw rgb(20 18 16 / 24%);
+}
+
+.portfolio-device img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+  background: #f5f5f3;
+}
+
+.portfolio-device--desktop {
+  z-index: 1;
+  top: 6%;
+  left: 16%;
+  width: 68%;
+  border-radius: 0.95cqw;
+}
+
+.portfolio-device--desktop::before,
+.portfolio-device--desktop::after {
+  position: absolute;
+  left: 50%;
+  content: '';
+  transform: translateX(-50%);
+}
+
+.portfolio-device--desktop::before {
+  top: 100%;
+  width: 13%;
+  height: 9%;
+  background: linear-gradient(theme('colors.ink'), #443e34);
+}
+
+.portfolio-device--desktop::after {
+  top: 109%;
+  width: 30%;
+  height: max(2px, 0.65cqw);
+  border-radius: 999px;
+  background: theme('colors.panel');
+  box-shadow: 0 0.55cqw 1cqw rgb(20 18 16 / 28%);
+}
+
+.portfolio-device--tablet {
+  z-index: 2;
+  bottom: 6%;
+  left: 7%;
+  width: 24%;
+  border-radius: 1.4cqw;
+}
+
+.portfolio-device--phone {
+  z-index: 3;
+  right: 7%;
+  bottom: 6%;
+  width: 15%;
+  padding: max(2px, 0.45cqw);
+  border-radius: 1.55cqw;
+}
+
+@media (max-width: 479px) {
+  .portfolio-stage {
+    aspect-ratio: 1.55;
+  }
+
+  .portfolio-device--desktop {
+    left: 9%;
+    width: 82%;
+  }
+
+  .portfolio-device--tablet {
+    left: 4%;
+    width: 29%;
+  }
+
+  .portfolio-device--phone {
+    right: 4%;
+    width: 19%;
+  }
+}

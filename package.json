@@ -6,8 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build:preview": "vite build --mode local-preview --outDir dist-preview && vite build --mode local-preview --ssr src/entry-server.jsx --outDir dist-preview-ssr && node scripts/prerender.mjs --local-preview",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "preview:local": "vite preview --outDir dist-preview --host 127.0.0.1 --port 4174 --strictPort"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

@@ -19,6 +19,9 @@ export default function Footer() {
                     <a href="/sluzby/" data-cursor="link" className="transition-colors hover:text-bone">
                         Služby
                     </a>
+                    <a href="/portfolio/" data-cursor="link" className="transition-colors hover:text-bone">
+                        Portfolio
+                    </a>
                     <a href="/o-nas/" data-cursor="link" className="transition-colors hover:text-bone">
                         O nás
                     </a>

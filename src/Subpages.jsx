@@ -1,22 +1,7 @@
+import {Frame} from './SubpageLayout.jsx'
 import {ArrowDownRight, ArrowUpRight} from 'lucide-react'
-import {Analytics} from '@vercel/analytics/react'
-import Nav from './components/Nav'
-import Footer from './components/Footer'
-import CustomCursor from './components/CustomCursor'
-import CookieNotice from './components/CookieNotice'
 import Contact from './components/Contact'
 import {SERVICES} from './services-data'
-
-function Frame({children}) {
-  return <main className="min-h-screen overflow-hidden bg-ink text-bone">
-    <CustomCursor/>
-    <Nav subpage/>
-    {children}
-    <Footer/>
-    <CookieNotice/>
-    <Analytics/>
-  </main>
-}
 
 function Intro({number, eyebrow, title, description, children}) {
   return <header className="relative border-b border-bone/10 pt-36 pb-20 sm:pt-44 sm:pb-28">

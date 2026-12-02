@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import Nav from './components/Nav'
 import CustomCursor from './components/CustomCursor'
 import CookieNotice from './components/CookieNotice'
+import {FeaturedProjects} from './portfolio/Portfolio.jsx'
 import {Analytics} from '@vercel/analytics/react'
 
 function App() {
@@ -14,10 +15,11 @@ function App() {
             <Nav/>
             <Hero/>
             <Services/>
+            <FeaturedProjects/>
             <Contact/>
             <Footer/>
             <CookieNotice/>
-            <Analytics/>
+            {import.meta.env.PROD && import.meta.env.MODE !== 'local-preview' && <Analytics />}
             
         </main>
     )
