@@ -27,8 +27,24 @@ export const projects = [
     ],
     live: true,
     audit: {
-      context: 'Lighthouse 12.8.2 · mobilní simulace · lokální build FORMA. · 2. 12. 2026. SEO skóre zahrnuje záměrně vypnutou indexaci dema.',
-      scores: {'Výkon': 49, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
+      mobile: {
+        context: 'Lighthouse · mobilní simulace · produkční verze FORMA. · 2. 12. 2026. SEO skóre zahrnuje záměrně vypnutou indexaci dema.',
+        scores: {
+          'Výkon': 93,
+          'Přístupnost': 100,
+          'Osvědčené postupy': 100,
+          'SEO': 66
+        },
+      },
+      desktop: {
+        context: 'Lighthouse · desktopová simulace · produkční verze FORMA. · 2. 12. 2026. SEO skóre zahrnuje záměrně vypnutou indexaci dema.',
+        scores: {
+          'Výkon': 100,
+          'Přístupnost': 100,
+          'Osvědčené postupy': 100,
+          'SEO': 66
+        },
+      },
     },
     screenshotDescription: 'Úvodní stránka FORMA. na monitoru, tabletu a telefonu. Na všech třech je titulek „Prostor má svůj charakter.“ a černobílá fotografie betonové fasády.',
   },
