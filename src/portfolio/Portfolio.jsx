@@ -4,8 +4,6 @@ import {conceptLabel, portfolioPath, projectPath, projects} from './projects.mjs
 import './portfolio.css'
 import {useState} from 'react'
 
-const [device, setDevice] = useState('mobile');
-const currentAudit = audit?.[device] ?? audit;
 
 function DevicePreview({project, decorative = false}) {
   return (
