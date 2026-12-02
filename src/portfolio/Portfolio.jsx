@@ -6,20 +6,22 @@ import './portfolio.css'
 function DevicePreview({project, decorative = false}) {
   return (
     <div
-      className="portfolio-stage"
+      className={decorative ? 'portfolio-stage' : 'portfolio-stage portfolio-stage--detail'}
       role={decorative ? undefined : 'img'}
       aria-label={decorative ? undefined : project.screenshotDescription}
       aria-hidden={decorative || undefined}
     >
       {Object.entries(project.screenshots).map(([device, image]) => (
         <div className={`portfolio-device portfolio-device--${device}`} key={device}>
-          <img
-            {...image}
-            alt=""
-            loading={decorative ? 'lazy' : 'eager'}
-            fetchPriority={!decorative && device === 'desktop' ? 'high' : undefined}
-            decoding="async"
-          />
+          <div className="portfolio-device-frame">
+            <img
+              {...image}
+              alt=""
+              loading={decorative ? 'lazy' : 'eager'}
+              fetchPriority={!decorative && device === 'desktop' ? 'high' : undefined}
+              decoding="async"
+            />
+          </div>
         </div>
       ))}
     </div>
