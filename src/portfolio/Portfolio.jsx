@@ -2,6 +2,10 @@ import {ArrowUpRight, Check} from 'lucide-react'
 import {Frame} from '../SubpageLayout.jsx'
 import {conceptLabel, portfolioPath, projectPath, projects} from './projects.mjs'
 import './portfolio.css'
+import {useState} from 'react'
+
+const [device, setDevice] = useState('mobile');
+const currentAudit = audit?.[device] ?? audit;
 
 function DevicePreview({project, decorative = false}) {
   return (
@@ -144,21 +148,68 @@ function ProjectFacts({project}) {
 }
 
 function ProjectAudit({audit}) {
+  const [device, setDevice] = useState('mobile')
+
   if (!audit) return null
 
+  const hasMultipleDevices = Boolean(audit.mobile && audit.desktop)
+  const currentAudit = audit[device] ?? audit.mobile ?? audit.desktop ?? audit
+
+  if (!currentAudit.scores) return null
+
   return (
-    <section className="border-t border-bone/15 pt-7" aria-labelledby="project-audit">
-      <h2 id="project-audit" className="font-display text-3xl">Technické metriky</h2>
-      <p className="mt-3 text-sm leading-relaxed text-bone/80">{audit.context}</p>
-      <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {Object.entries(audit.scores).map(([category, score]) => (
-          <div key={category} className="flex min-w-0 flex-col border border-bone/15 p-3 sm:p-4">
-            <dt className="mt-2 text-sm text-bone/80">{category}</dt>
-            <dd className="order-first font-display text-3xl tabular-nums text-acid">{score}<span className="ml-1 font-mono text-xs text-bone/80">/100</span></dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+      <section className="border-t border-bone/15 pt-7" aria-labelledby="project-audit">
+        <h2 id="project-audit" className="font-display text-3xl">
+          Technické metriky
+        </h2>
+
+        {hasMultipleDevices && (
+            <div className="mt-5 flex gap-2">
+              {[
+                {id: 'mobile', label: 'Telefon'},
+                {id: 'desktop', label: 'Počítač'}
+              ].map(({id, label}) => (
+                  <button
+                      key={id}
+                      type="button"
+                      onClick={() => setDevice(id)}
+                      aria-pressed={device === id}
+                      className={`border px-4 py-2 text-sm transition-colors ${
+                          device === id
+                              ? 'border-acid bg-acid text-black'
+                              : 'border-bone/15 text-bone/80 hover:border-acid'
+                      }`}
+                  >
+                    {label}
+                  </button>
+              ))}
+            </div>
+        )}
+
+        <p className="mt-3 text-sm leading-relaxed text-bone/80">
+          {currentAudit.context}
+        </p>
+
+        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          {Object.entries(currentAudit.scores).map(([category, score]) => (
+              <div
+                  key={category}
+                  className="flex min-w-0 flex-col border border-bone/15 p-3 sm:p-4"
+              >
+                <dt className="mt-2 text-sm text-bone/80">
+                  {category}
+                </dt>
+
+                <dd className="order-first font-display text-3xl tabular-nums text-acid">
+                  {score}
+                  <span className="ml-1 font-mono text-xs text-bone/80">
+                /100
+              </span>
+                </dd>
+              </div>
+          ))}
+        </dl>
+      </section>
   )
 }
 
