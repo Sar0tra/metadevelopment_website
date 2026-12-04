@@ -153,8 +153,6 @@ function ProjectAudit({audit}) {
   const hasMultipleDevices = Boolean(audit.mobile && audit.desktop)
   const currentAudit = audit[device] ?? audit.mobile ?? audit.desktop ?? audit
 
-  if (!currentAudit.scores) return null
-
   return (
       <section className="border-t border-bone/15 pt-7" aria-labelledby="project-audit">
         <h2 id="project-audit" className="font-display text-3xl">
@@ -188,7 +186,7 @@ function ProjectAudit({audit}) {
           {currentAudit.context}
         </p>
 
-        <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {currentAudit.scores && <dl className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {Object.entries(currentAudit.scores).map(([category, score]) => (
               <div
                   key={category}
@@ -206,7 +204,15 @@ function ProjectAudit({audit}) {
                 </dd>
               </div>
           ))}
-        </dl>
+        </dl>}
+        {currentAudit.metrics && <dl className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          {Object.entries(currentAudit.metrics).map(([label, value]) => (
+            <div key={label} className="border border-bone/15 p-3 text-sm">
+              <dt className="text-bone/80">{label}</dt>
+              <dd className="mt-1 font-mono tabular-nums text-bone">{value}</dd>
+            </div>
+          ))}
+        </dl>}
       </section>
   )
 }
