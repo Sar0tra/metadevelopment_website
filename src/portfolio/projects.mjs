@@ -121,12 +121,12 @@ export const projects = [
       mobile: {
         context: 'Lighthouse · jednotlivé lokální měření z 4. 12. 2026 · mobilní úvod /axiom/ s UTM parametrem. Demo má záměrný noindex.',
         scores: {'Výkon': 100, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-        metrics: {'FCP': '1,2 s', 'LCP': '1,5 s', 'TBT': '0 ms', 'CLS': '0', 'Speed Index': '1,2 s', 'Agentic Browsing': '1/2'},
+       // metrics: {'FCP': '1,2 s', 'LCP': '1,5 s', 'TBT': '0 ms', 'CLS': '0', 'Speed Index': '1,2 s', 'Agentic Browsing': '1/2'},
       },
       desktop: {
-        context: 'Lighthouse · jednotlivé lokální měření z 4. 12. 2026 · desktopový vstup /axiom/#poptavka s UTM parametrem. Demo má záměrný noindex.',
+        context: 'Lighthouse · jednotlivé lokální měření z 4. 12. 2026 · desktopový vstup /axiom/ s UTM parametrem. Demo má záměrný noindex.',
         scores: {'Výkon': 100, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-        metrics: {'FCP': '0,3 s', 'LCP': '0,4 s', 'TBT': '0 ms', 'CLS': '0', 'Speed Index': '0,5 s', 'Agentic Browsing': '1/2'},
+        // metrics: {'FCP': '0,3 s', 'LCP': '0,4 s', 'TBT': '0 ms', 'CLS': '0', 'Speed Index': '0,5 s', 'Agentic Browsing': '1/2'},
       },
     },
     deviceSizes: {desktop: {width: 1440, height: 900}, tablet: {width: 768, height: 1024}, phone: {width: 390, height: 844}},
