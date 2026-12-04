@@ -62,7 +62,16 @@ export const projects = [
       'Responzivní snímky a lokálně načítané písmo Bodoni Moda',
     ],
     audit: {
-      context: 'Lokální kontrola v Chromu, 4. 12. 2026. Ověřeny tři velikosti okna, přímé kotvy, klávesové ovládání kolekce a návrat fokusu z menu. Skóre Lighthouse zatím není k dispozici.',
+      mobile: {
+        context: "PageSpeed Insights · Lighthouse 13.6.0 · produkční URL dema · medián ze 3 běhů · 4. 12. 2026. Demo má záměrný noindex.",
+        scores: {"Výkon":100,"Přístupnost":100,"Osvědčené postupy":100,"SEO":66},
+        metrics: {"FCP":"0,8 s","LCP":"1,4 s","TBT":"0 ms","CLS":"0","Speed Index":"2,5 s","Agentic Browsing":"1/2"},
+      },
+      desktop: {
+        context: "PageSpeed Insights · Lighthouse 13.6.0 · produkční URL dema · medián ze 3 běhů · 4. 12. 2026. Demo má záměrný noindex.",
+        scores: {"Výkon":100,"Přístupnost":100,"Osvědčené postupy":100,"SEO":66},
+        metrics: {"FCP":"0,2 s","LCP":"0,3 s","TBT":"0 ms","CLS":"0","Speed Index":"0,6 s","Agentic Browsing":"1/2"},
+      },
     },
     deviceSizes: {desktop: {width: 1440, height: 900}, tablet: {width: 768, height: 1024}, phone: {width: 390, height: 844}},
     screenshotDescription: 'Úvod NULTÝ ČAS na počítači, tabletu a telefonu. Titulek Čas není samozřejmost a autorská AI vizualizace skeletových hodinek Meridian.',
@@ -82,14 +91,14 @@ export const projects = [
     ],
     audit: {
       mobile: {
-          context: 'Lighthouse · jednotlivé lokální měření doložené zadavatelem · 4. 12. 2026. Demo má záměrný noindex.',
-          scores: {'Výkon': 99, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-          metrics: {FCP: '1,1 s', LCP: '1,9 s', TBT: '0 ms', CLS: '0', 'Speed Index': '1,1 s', 'Agentic Browsing': '2/2'},
-        },
+        context: "PageSpeed Insights · Lighthouse 13.6.0 · produkční URL dema · medián ze 3 běhů · 4. 12. 2026. Demo má záměrný noindex.",
+        scores: {"Výkon":100,"Přístupnost":100,"Osvědčené postupy":100,"SEO":66},
+        metrics: {"FCP":"0,8 s","LCP":"1,1 s","TBT":"0 ms","CLS":"0","Speed Index":"0,8 s","Agentic Browsing":"2/2"},
+      },
       desktop: {
-          context: 'Lighthouse · jednotlivé lokální měření doložené zadavatelem · 4. 12. 2026. Demo má záměrný noindex.',
-          scores: {'Výkon': 100, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-          metrics: {FCP: '0,3 s', LCP: '0,5 s', TBT: '0 ms', CLS: '0', 'Speed Index': '0,4 s', 'Agentic Browsing': '2/2'},
+        context: "PageSpeed Insights · Lighthouse 13.6.0 · produkční URL dema · medián ze 3 běhů · 4. 12. 2026. Demo má záměrný noindex.",
+        scores: {"Výkon":100,"Přístupnost":100,"Osvědčené postupy":100,"SEO":66},
+        metrics: {"FCP":"0,2 s","LCP":"0,3 s","TBT":"0 ms","CLS":"0","Speed Index":"0,7 s","Agentic Browsing":"2/2"},
       },
     },
     deviceSizes: {desktop: {width: 1440, height: 900}, tablet: {width: 768, height: 1024}, phone: {width: 390, height: 844}},
