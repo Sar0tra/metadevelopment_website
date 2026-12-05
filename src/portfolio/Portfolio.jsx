@@ -254,6 +254,25 @@ export function ProjectPage({project}) {
                 ))}
               </ul>
             </section>
+            {project.interactionImages && (
+              <section aria-labelledby="project-interactions">
+                <h2 id="project-interactions" className="font-display text-3xl">Ukázky interakcí</h2>
+                <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                  {project.interactionImages.map(([image, caption]) => {
+                    const src = projectPath(project.slug) + image + '.webp'
+                    return (
+                      <figure key={image}>
+                        <a href={src} aria-label={caption + ' ve větší velikosti'}>
+                          <img src={src} alt={caption} width="1440" height="900" loading="lazy"
+                            className="w-full border border-bone/15" />
+                        </a>
+                        <figcaption className="mt-2 text-sm text-bone/80">{caption}</figcaption>
+                      </figure>
+                    )
+                  })}
+                </div>
+              </section>
+            )}
             <ProjectAudit audit={project.audit} />
           </div>
         </div>
