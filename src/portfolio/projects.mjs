@@ -149,12 +149,12 @@ export const projects = [
       mobile: {
         context: 'Lighthouse · jednotlivé lokální měření doložené uživatelem 5. 12. 2026 · Telefon · http://127.0.0.1:4173/obzor/. Demo má záměrný noindex.',
         scores: {'Výkon': 97, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-        metrics: {'Agentic Browsing': '2/2'},
+        // metrics: {'Agentic Browsing': '2/2'},
       },
       desktop: {
         context: 'Lighthouse · jednotlivé lokální měření doložené uživatelem 5. 12. 2026 · Počítač · http://127.0.0.1:4173/obzor/. Demo má záměrný noindex.',
         scores: {'Výkon': 100, 'Přístupnost': 100, 'Osvědčené postupy': 100, 'SEO': 66},
-        metrics: {'Agentic Browsing': '2/2'},
+       // metrics: {'Agentic Browsing': '2/2'},
       },
     },
     deviceSizes: {desktop: {width: 1440, height: 900}, tablet: {width: 768, height: 1024}, phone: {width: 390, height: 844}},
