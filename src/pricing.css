@@ -1,0 +1,78 @@
+.pricing-shell { @apply mx-auto max-w-7xl px-6 lg:px-12; }
+.pricing-hero { @apply relative border-b border-bone/10 pb-8 pt-24 sm:pb-10 sm:pt-32; }
+.pricing-label, .pricing-action { @apply font-mono text-xs uppercase tracking-widest; }
+.pricing-breadcrumb { @apply flex flex-wrap items-center gap-3 text-bone/80; }
+.pricing-breadcrumb [aria-hidden] { @apply text-acid; }
+.pricing-breadcrumb a:hover { @apply text-acid; }
+
+.pricing-masthead { @apply mt-9 grid items-end gap-5 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-10 lg:mt-12; }
+.pricing h1 { @apply font-display text-6xl font-medium leading-none tracking-tight sm:text-7xl lg:text-8xl; }
+.pricing h1 span { @apply text-acid; }
+.pricing-hero-copy > p:first-child { @apply max-w-xl text-lg leading-relaxed text-bone/90; }
+.pricing-note { @apply mt-3 max-w-lg text-sm leading-relaxed text-bone/75; }
+
+.pricing-index { @apply mt-8 grid grid-cols-2 gap-x-4 sm:grid-cols-4 sm:gap-x-6 md:mt-10; }
+.pricing-index a, .pricing-faq summary {
+  @apply flex min-h-12 items-center justify-between gap-2 border-t border-bone/25 py-2;
+}
+.pricing-index a { @apply text-bone/90; }
+.pricing-index a svg { @apply text-acid; }
+.pricing-index a:hover, .pricing-faq summary:hover { @apply text-acid; }
+.pricing svg { @apply h-4 w-4 shrink-0; }
+.pricing :is(a, summary):focus-visible { @apply rounded-sm outline outline-2 outline-offset-2 outline-acid; }
+.pricing [id] { scroll-margin-top: 5rem; }
+
+.pricing-group { @apply pt-10 sm:pt-14; }
+.pricing-groups { @apply pb-10 sm:pb-14; }
+.pricing-section-heading { @apply mb-5 grid items-end gap-2 sm:mb-6 md:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] md:gap-10; }
+.pricing h2 { @apply text-balance font-display text-3xl leading-tight tracking-tight sm:text-4xl lg:text-5xl; }
+.pricing-section-heading > p { @apply max-w-lg leading-relaxed text-bone/75; }
+.pricing-list { @apply border-b border-bone/20; }
+.pricing-row {
+  @apply grid grid-cols-[minmax(0,1fr)_minmax(0,0.94fr)] items-start gap-x-3 gap-y-2 border-t border-bone/20 py-4 sm:py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] md:gap-x-6 lg:gap-x-10;
+}
+.pricing-row h3 { @apply min-w-0 break-words font-display text-xl leading-tight sm:text-2xl lg:text-3xl; }
+.pricing-scope { @apply col-span-full row-start-2 max-w-prose text-sm leading-relaxed text-bone/80 md:col-span-1 md:row-auto md:text-base; }
+.pricing-offer { @apply contents md:block md:text-right; }
+.pricing-amount, .pricing-quote { @apply col-start-2 row-start-1 min-w-0 text-right md:col-auto md:row-auto; }
+.pricing-amount { @apply font-display text-lg font-medium leading-tight tracking-tight text-acid sm:text-xl lg:text-[1.75rem]; font-variant-numeric: lining-nums tabular-nums; }
+.pricing-quote { @apply text-sm font-medium leading-tight text-bone/90 sm:text-base; }
+.pricing-action { @apply col-span-full inline-flex min-h-11 w-fit items-center gap-2 self-start text-acid hover:underline md:mx-0; }
+.pricing-action svg, .pricing-cta-link svg { @apply motion-safe:transition-transform; }
+.pricing-action:hover svg, .pricing-cta-link:hover svg { @apply motion-safe:-translate-y-0.5 motion-safe:translate-x-0.5; }
+
+.pricing-editorial { @apply border-t border-bone/15 py-8 sm:py-11; }
+.pricing-editorial > h2 { @apply mb-5 sm:mb-6; }
+.pricing-columns { @apply grid gap-x-10 gap-y-5 md:grid-cols-2; }
+.pricing-editorial h3 { @apply text-lg font-semibold; }
+.pricing-editorial p, .pricing-editorial ul, .pricing-cta p { @apply mt-2 max-w-prose leading-relaxed text-bone/80; }
+.pricing-editorial ul { @apply list-disc pl-5 marker:text-acid; }
+.pricing-editorial li + li { @apply mt-1; }
+.pricing-faq { @apply md:grid md:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] md:gap-8 lg:gap-10; }
+.pricing-faq details:last-child { @apply border-b border-bone/25; }
+.pricing-faq details > p { @apply mb-4 mt-0 pr-5; }
+.pricing-faq summary { @apply cursor-pointer list-none; }
+.pricing-faq summary::-webkit-details-marker { display: none; }
+.pricing-faq summary svg { @apply text-acid; }
+.pricing-faq details[open] svg { @apply rotate-45; }
+
+.pricing-cta { @apply border-t border-bone/10 bg-panel py-10 sm:py-14; }
+.pricing-cta-inner { @apply flex flex-col gap-5 md:flex-row md:items-end md:justify-between; }
+.pricing-cta-link {
+  @apply inline-flex min-h-11 w-fit shrink-0 items-center gap-3 rounded-full border border-acid bg-acid px-5 py-3 font-mono text-xs uppercase tracking-widest text-ink transition-colors hover:border-bone hover:bg-bone;
+}
+.pricing .pricing-cta-link:focus-visible { @apply rounded-full; }
+
+@media (hover: hover) and (pointer: fine) {
+  .pricing-faq summary { cursor: none; }
+  .pricing-row h3 { @apply motion-safe:transition-colors motion-safe:duration-300; }
+  .pricing-row:hover h3 { @apply text-fog; }
+}
+
+@media (max-width: 359px) {
+  .pricing-index a { @apply gap-1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.pricing) { scroll-behavior: auto; }
+}

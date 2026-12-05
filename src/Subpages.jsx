@@ -25,7 +25,7 @@ function PageCta({label = 'Napište nám o projektu'}) {
 
 export function ServicesPage() {
   return <Frame>
-    <Intro number="01" eyebrow="Služby" title={<>Co pro vás<br/><em className="text-acid">tvoříme.</em></>} description="Od prvního návrhu po funkční web, aplikaci nebo digitální produkt. Níže najdete oblasti, se kterými se na nás můžete obrátit."><a href="#prehled" className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-acid">Prohlédnout služby <ArrowDownRight className="h-4 w-4"/></a></Intro>
+    <Intro number="01" eyebrow="Služby" title={<>Co pro vás<br/><em className="text-acid">tvoříme.</em></>} description="Od prvního návrhu po funkční web, aplikaci nebo digitální produkt. Níže najdete oblasti, se kterými se na nás můžete obrátit."><a href="#prehled" className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-acid">Prohlédnout služby <ArrowDownRight className="h-4 w-4"/></a><a href="/cenik/" className="mt-4 flex w-fit items-center gap-2 font-mono text-xs uppercase tracking-widest text-acid hover:underline">Zobrazit ceník <ArrowUpRight className="h-4 w-4"/></a></Intro>
     <section id="prehled" aria-label="Přehled služeb" className="mx-auto max-w-7xl px-6 py-20 sm:py-28 lg:px-12">
       {SERVICES.map(service => <article key={service.id} className="grid gap-8 border-b border-bone/15 py-12 first:pt-0 lg:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1fr)] lg:gap-12 lg:py-16">
         <span className="font-mono text-xs tracking-widest text-acid">{service.id} / 05</span>
@@ -52,6 +52,6 @@ export function AboutPage() {
 export function ContactPage() {
   return <Frame>
     <Intro number="03" eyebrow="Kontakt" title={<>Pojďme<br/><em className="text-acid">začít.</em></>} description="Máte konkrétní zadání, nebo teprve hledáte možnosti? Napište nám. Kontaktní formulář najdete hned níže."><a href="#poptavka" className="mt-8 inline-flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-acid">Přejít na formulář <ArrowDownRight className="h-4 w-4"/></a></Intro>
-    <Contact/>
+    <Contact pricingSelection/>
   </Frame>
 }

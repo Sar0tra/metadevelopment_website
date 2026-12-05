@@ -1,9 +1,11 @@
 import {AboutPage, ContactPage, ServicesPage} from './Subpages.jsx'
+import {PricingPage} from './PricingPage.jsx'
 import {PortfolioPage, ProjectPage} from './portfolio/Portfolio.jsx'
 import {projects} from './portfolio/projects.mjs'
 
 const subpages = {
   sluzby: ServicesPage,
+  cenik: PricingPage,
   'o-nas': AboutPage,
   kontakt: ContactPage,
   portfolio: PortfolioPage,

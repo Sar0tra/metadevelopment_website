@@ -27,6 +27,7 @@ export default function Nav({subpage = false, activeSection, portfolioCurrent = 
   const menuButton = useRef(null)
   const links = [
     {href: subpage ? '/sluzby/' : '#services', label: 'Služby'},
+    {href: '/cenik/', label: 'Ceník', current: activeSection === 'cenik' ? 'page' : undefined},
     {href: portfolioPath, label: 'Portfolio', current: activeSection === 'portfolio' ? portfolioCurrent : undefined},
     {href: '/o-nas/', label: 'O nás'},
     {href: subpage ? '/kontakt/' : '#poptavka', label: subpage ? 'Kontakt' : 'Poptávka'},

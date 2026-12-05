@@ -2,14 +2,24 @@ import {useEffect, useState} from 'react'
 import {motion} from 'framer-motion'
 import {ArrowUpRight, Mail, Phone} from 'lucide-react'
 
-const PROJECT_TYPES = ['Webová prezentace', 'Webová aplikace', 'Ještě nevím']
-const EMPTY_FORM = {name: '', email: '', projectType: PROJECT_TYPES[0], message: '', website: ''}
+import {defaultProjectTypes, pricingProjectTypes} from '../project-types.mjs'
 
-export default function Contact() {
+const EMPTY_FORM = {name: '', email: '', projectType: defaultProjectTypes[0], message: '', website: ''}
+
+export default function Contact({pricingSelection = false}) {
     const [availability, setAvailability] = useState('checking')
     const [form, setForm] = useState(EMPTY_FORM)
     const [status, setStatus] = useState('idle')
     const [error, setError] = useState('')
+    const [requestedService, setRequestedService] = useState('')
+
+    useEffect(() => {
+        if (!pricingSelection) return
+        const service = pricingProjectTypes.get(new URLSearchParams(window.location.search).get('sluzba'))
+        if (!service) return
+        setRequestedService(service)
+        setForm(current => ({...current, projectType: service}))
+    }, [pricingSelection])
 
     useEffect(() => {
         const controller = new AbortController()
@@ -41,7 +51,7 @@ export default function Contact() {
             })
             const result = await response.json()
             if (!response.ok || !result.ok) throw new Error(result.error || 'Zprávu se nepodařilo odeslat.')
-            setForm(EMPTY_FORM)
+            setForm({...EMPTY_FORM, projectType: requestedService || EMPTY_FORM.projectType})
             setStatus('success')
         } catch (cause) {
             setError(cause.message || 'Zprávu se nepodařilo odeslat. Zkuste prosím e-mail.')
@@ -75,7 +85,8 @@ export default function Contact() {
                     {availability === 'unavailable' && (
                         <div className="rounded-2xl border border-bone/20 p-8 text-fog" role="status">
                             <p>Formulář je teď nedostupný. Poptávku nám prosím pošlete e-mailem.</p>
-                            <a href="mailto:info@metadev.cz?subject=Popt%C3%A1vka%20projektu"
+                            {requestedService && <p className="mt-3 text-bone">Vybraná služba · {requestedService}</p>}
+                            <a href={`mailto:info@metadev.cz?subject=${encodeURIComponent(requestedService ? `Poptávka – ${requestedService}` : 'Poptávka projektu')}`}
                                className="mt-5 inline-flex items-center gap-2 text-acid underline underline-offset-4">
                                 Napsat poptávku <ArrowUpRight className="h-4 w-4"/>
                             </a>
@@ -103,10 +114,21 @@ export default function Contact() {
                                            className="mt-3 w-full border-b border-bone/20 bg-transparent pb-3 text-lg normal-case tracking-normal text-bone outline-none focus:border-acid"/>
                                 </label>
                             </div>
-                            <fieldset>
+                            {pricingSelection ? (
+                                <label className="text-xs uppercase tracking-widest text-fog">
+                                    Typ projektu
+                                    <select name="projectType" value={form.projectType} onChange={change}
+                                            className="mt-3 block min-h-11 w-full rounded-md border border-bone/35 bg-panel px-3 py-2 text-base normal-case tracking-normal text-bone focus-visible:outline focus-visible:outline-2 focus-visible:outline-acid">
+                                        {defaultProjectTypes.map(type => <option key={type}>{type}</option>)}
+                                        <optgroup label="Služby z ceníku">
+                                            {[...pricingProjectTypes.values()].map(type => <option key={type}>{type}</option>)}
+                                        </optgroup>
+                                    </select>
+                                </label>
+                            ) : <fieldset>
                                 <legend className="text-xs uppercase tracking-widest text-fog">Typ projektu</legend>
                                 <div className="mt-3 flex flex-wrap gap-3">
-                                    {PROJECT_TYPES.map(type => (
+                                    {defaultProjectTypes.map(type => (
                                         <button key={type} type="button" onClick={() => setForm(current => ({...current, projectType: type}))}
                                                 aria-pressed={form.projectType === type}
                                                 className={`rounded-full border px-4 py-2 text-xs uppercase tracking-widest ${form.projectType === type ? 'border-acid bg-acid text-ink' : 'border-bone/20 text-fog hover:border-bone/40'}`}>
@@ -114,7 +136,7 @@ export default function Contact() {
                                         </button>
                                     ))}
                                 </div>
-                            </fieldset>
+                            </fieldset>}
                             <label className="text-xs uppercase tracking-widest text-fog">
                                 O co jde?
                                 <textarea name="message" value={form.message} onChange={change} required maxLength={4000} rows={4}

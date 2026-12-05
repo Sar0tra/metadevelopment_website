@@ -1,6 +1,8 @@
 import nodemailer from 'nodemailer'
 
-const PROJECT_TYPES = new Set(['Webová prezentace', 'Webová aplikace', 'Ještě nevím'])
+import {defaultProjectTypes, pricingProjectTypes} from '../src/project-types.mjs'
+
+const PROJECT_TYPES = new Set([...defaultProjectTypes, ...pricingProjectTypes.values()])
 const TO_ADDRESS = 'info@metadev.cz'
 const JSON_HEADERS = {'Cache-Control': 'no-store'}
 
